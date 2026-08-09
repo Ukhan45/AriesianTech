@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ariesian Tech — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --brand: #0A1628;
+    --accent: #2563EB;
+    --accent2: #2D8C8C;
+    --gold: #F59E0B;
+    --light: #F8FAFC;
+    --muted: #64748B;
+    --border: rgba(0,0,0,0.07);
+    --card-bg: #fff;
+    --text: #0A1628;
+    --text2: #475569;
+    --section-bg: #F1F5F9;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fff;
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,22,40,0.97);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 62px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; color: #fff; letter-spacing: -0.01em; text-decoration: none; display: flex; align-items: center; gap: 0.75rem; }
+  .nav-logo img { height: 40px; width: auto; max-width: 45px; }
+  .nav-logo span { color: var(--accent2); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.82rem; font-weight: 400; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: #fff; }
+  .nav-badge { background: rgba(37,99,235,0.9); color: #fff; font-size: 0.68rem; font-weight: 500; padding: 4px 11px; border-radius: 999px; letter-spacing: 0.05em; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--brand);
+    min-height: 88vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 68%);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 720px; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(37,99,235,0.1); border: 1px solid rgba(37,99,235,0.22);
+    color: var(--accent2); font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.13em; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 999px; margin-bottom: 2rem;
+  }
+  .hero-eyebrow span {
+    width: 5px; height: 5px; background: var(--accent2);
+    border-radius: 50%; display: inline-block; animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  /* Refined headline — lighter weight, mixed treatment */
+  .hero-headline {
+    margin-bottom: 1.5rem;
+  }
+  .hero-headline .line1 {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    color: #fff;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+  .hero-headline .line1 em {
+    font-style: normal;
+    color: var(--accent2);
+  }
+  .hero-headline .line2 {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: clamp(1.3rem, 2.8vw, 2rem);
+    color: rgba(255,255,255,0.55);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin-top: 0.35rem;
+  }
+
+  .hero-sub {
+    font-size: 1rem; color: rgba(255,255,255,0.45);
+    max-width: 480px; margin: 0 auto 2.5rem;
+    font-weight: 300; line-height: 1.78;
+  }
+  .hero-ctas { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: #fff; border: none;
+    padding: 12px 24px; border-radius: 8px; font-size: 0.875rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+    text-decoration: none; display: inline-block; letter-spacing: 0.01em;
+  }
+  .btn-primary:hover { background: #1d4ed8; transform: translateY(-2px); box-shadow: 0 8px 22px rgba(37,99,235,0.35); }
+  .btn-outline {
+    background: transparent; color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.16);
+    padding: 12px 24px; border-radius: 8px; font-size: 0.875rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.05); color: #fff; }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--section-bg);
+    padding: 1.2rem 2.5rem;
+    display: flex; align-items: center; justify-content: center; gap: 2.75rem;
+    flex-wrap: wrap; border-bottom: 1px solid var(--border);
+  }
+  .trust-item { display: flex; align-items: center; gap: 9px; }
+  .trust-icon { font-size: 1.2rem; }
+  .trust-label { font-size: 0.8rem; color: var(--muted); }
+  .trust-label strong { color: var(--text); font-weight: 500; display: block; font-size: 0.845rem; }
+
+  /* ── SECTION BASICS ── */
+  section { padding: 5.5rem 2.5rem; }
+  .container { max-width: 1080px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.65rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+    color: var(--text); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.9rem;
+  }
+  .section-sub { color: var(--text2); font-size: 0.925rem; max-width: 490px; line-height: 1.75; font-weight: 300; }
+
+  /* ── STATS ── */
+  .stats-section { background: var(--brand); padding: 3.5rem 2.5rem; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: rgba(255,255,255,0.05); border-radius: 14px; overflow: hidden; }
+  .stat-card { background: rgba(10,22,40,0.98); padding: 2.25rem 1.75rem; text-align: center; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2.4rem; font-weight: 700; color: #fff; letter-spacing: -0.03em; line-height: 1; }
+  .stat-num span { color: var(--accent2); }
+  .stat-desc { font-size: 0.72rem; color: rgba(255,255,255,0.35); margin-top: 7px; letter-spacing: 0.07em; text-transform: uppercase; }
+
+  /* ── SERVICES ── */
+  .services-section { background: var(--light); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.1rem; margin-top: 2.75rem; }
+  .service-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.6rem;
+    transition: all 0.22s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 14px 36px rgba(0,0,0,0.08); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--section-bg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 1rem;
+  }
+  .service-card h3 { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.95rem; color: var(--text); margin-bottom: 0.4rem; }
+  .service-card p { font-size: 0.84rem; color: var(--text2); line-height: 1.65; font-weight: 300; }
+  .service-tech { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 0.9rem; }
+  .tech-tag { font-size: 0.67rem; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: rgba(37,99,235,0.07); color: var(--accent); }
+
+  /* ── WORK ── */
+  .work-section { background: #fff; }
+  .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.6rem; margin-top: 2.75rem; }
+  .work-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: all 0.28s; }
+  .work-card:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(0,0,0,0.09); }
+  .work-thumb {
+    height: 200px;
+    background: linear-gradient(135deg, #0A1628 0%, #1e3a5f 55%, #0e4d9b 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .work-thumb-inner { text-align: center; z-index: 1; }
+  .work-thumb-logo { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.6rem; color: #fff; letter-spacing: -0.02em; }
+  .work-thumb-tag { font-size: 0.66rem; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+  .work-thumb-pattern {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(6,182,212,0.18) 0%, transparent 55%),
+                      radial-gradient(circle at 80% 20%, rgba(37,99,235,0.22) 0%, transparent 55%);
+  }
+  .work-info { padding: 1.35rem; }
+  .work-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 0.65rem; }
+  .tag { font-size: 0.68rem; font-weight: 500; padding: 2px 9px; border-radius: 999px; background: var(--section-bg); color: var(--muted); }
+  .tag.live { background: #DCFCE7; color: #15803D; }
+  .work-info h3 { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 1.05rem; color: var(--text); margin-bottom: 0.35rem; }
+  .work-info p { font-size: 0.84rem; color: var(--text2); line-height: 1.65; margin-bottom: 0.9rem; font-weight: 300; }
+  .work-link { font-size: 0.81rem; color: var(--accent); font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: gap 0.2s; }
+  .work-link:hover { gap: 7px; }
+
+  /* ── WHY US ── */
+  .why-section { background: var(--section-bg); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; margin-top: 2.75rem; }
+  .why-list { display: flex; flex-direction: column; gap: 1.35rem; }
+  .why-item { display: flex; gap: 0.9rem; align-items: flex-start; }
+  .why-num {
+    font-family: 'Syne', sans-serif; font-size: 0.72rem; font-weight: 700;
+    color: var(--accent); background: rgba(37,99,235,0.08);
+    width: 28px; height: 28px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .why-text h4 { font-weight: 500; font-size: 0.92rem; color: var(--text); margin-bottom: 2px; }
+  .why-text p { font-size: 0.835rem; color: var(--text2); line-height: 1.65; font-weight: 300; }
+  .why-visual {
+    background: linear-gradient(135deg, var(--brand) 0%, #1a3457 100%);
+    border-radius: 16px; padding: 2rem; color: #fff;
+  }
+  .secp-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.25);
+    color: var(--gold); font-size: 0.78rem; font-weight: 500;
+    padding: 6px 13px; border-radius: 7px; margin-bottom: 1.3rem;
+  }
+  .why-visual h3 { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 1.3rem; margin-bottom: 0.8rem; }
+  .why-visual p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.75; font-weight: 300; }
+  .reg-details { margin-top: 1.35rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .reg-item { background: rgba(255,255,255,0.05); border-radius: 8px; padding: 0.85rem; }
+  .reg-item .rlabel { font-size: 0.66rem; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+  .reg-item .rval { font-weight: 500; font-size: 0.85rem; color: #fff; }
+
+  /* ── PROCESS ── */
+  .process-section { background: #fff; }
+  .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 2.75rem; }
+  .process-step { padding: 1.75rem 1.1rem; text-align: center; position: relative; }
+  .process-step:not(:last-child)::after {
+    content: '→'; position: absolute; right: -8px; top: 1.95rem;
+    font-size: 0.9rem; color: #CBD5E1;
+  }
+  .step-circle {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; color: #fff;
+    margin: 0 auto 0.9rem;
+    box-shadow: 0 5px 18px rgba(37,99,235,0.22);
+  }
+  .process-step h4 { font-weight: 500; font-size: 0.88rem; color: var(--text); margin-bottom: 4px; }
+  .process-step p { font-size: 0.78rem; color: var(--text2); line-height: 1.55; font-weight: 300; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--brand);
+    text-align: center; padding: 5.5rem 2.5rem;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(37,99,235,0.2) 0%, transparent 65%);
+  }
+  .cta-section .container { position: relative; z-index: 1; }
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: clamp(1.7rem, 3.2vw, 2.4rem); color: #fff;
+    letter-spacing: -0.02em; margin-bottom: 0.9rem;
+  }
+  .cta-section p { color: rgba(255,255,255,0.42); font-size: 0.95rem; margin-bottom: 2.25rem; font-weight: 300; }
+  .contact-options { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+  .contact-chip {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.11);
+    color: rgba(255,255,255,0.7); padding: 10px 18px; border-radius: 8px;
+    font-size: 0.855rem; display: flex; align-items: center; gap: 7px;
+    transition: all 0.2s; text-decoration: none; font-family: 'DM Sans', sans-serif;
+  }
+  .contact-chip:hover { background: rgba(255,255,255,0.11); border-color: rgba(255,255,255,0.22); color: #fff; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060E1A;
+    padding: 1.6rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 0.9rem;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+  .footer-logo { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; color: rgba(255,255,255,0.55); }
+  .footer-logo span { color: var(--accent2); }
+  .footer-links { display: flex; gap: 1.4rem; }
+  .footer-links a { font-size: 0.78rem; color: rgba(255,255,255,0.27); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.6); }
+  .footer-text { font-size: 0.75rem; color: rgba(255,255,255,0.2); }
+
+  @media (max-width: 768px) {
+    .why-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-step:nth-child(2)::after { display: none; }
+    .nav-links { display: none; }
+    .trust-bar { gap: 1.4rem; padding: 1.1rem 1.5rem; }
+    nav { padding: 0 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+  @media (max-width: 480px) {
+    .process-steps { grid-template-columns: 1fr; }
+    .process-step::after { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .reg-details { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="logo.jpeg" alt="Ariesian Tech Logo">
+    Ariesian<span>Tech</span>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-badge">SECP Registered</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span></span> Idea to Reality</div>
+    <div class="hero-headline">
+      <span class="line1">From <em>Idea</em> to Reality —</span>
+      <span class="line2">We Build What Matters</span>
+    </div>
+    <p class="hero-sub">Ariesian Tech is a SECP-registered software company based in Pakistan — delivering world-class apps, websites, AI solutions, and designs for businesses of every scale.</p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn-primary">View Our Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <div class="trust-icon">🏛️</div>
+    <div class="trust-label"><strong>SECP Registered</strong>Securities &amp; Exchange Commission</div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">🇵🇰</div>
+    <div class="trust-label"><strong>Based in Pakistan</strong>Serving clients globally</div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">✅</div>
+    <div class="trust-label"><strong>Live Clients</strong>Production-ready work delivered</div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">⚡</div>
+    <div class="trust-label"><strong>End-to-End</strong>Design, Dev, AI &amp; Deployment</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num">8<span>+</span></div><div class="stat-desc">Services Offered</div></div>
+      <div class="stat-card"><div class="stat-num">3<span>+</span></div><div class="stat-desc">Live Client Websites</div></div>
+      <div class="stat-card"><div class="stat-num">100<span>%</span></div><div class="stat-desc">Delivery Rate</div></div>
+      <div class="stat-card"><div class="stat-num">24<span>/7</span></div><div class="stat-desc">Client Support</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Services Built for<br>Modern Businesses</h2>
+    <p class="section-sub">From sleek mobile apps to intelligent AI agents — end-to-end digital solutions delivered with precision.</p>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Mobile App Development</h3>
+        <p>Native-quality cross-platform apps built for speed, reliability, and beautiful UX on both iOS and Android.</p>
+        <div class="service-tech">
+          <span class="tech-tag">Flutter</span><span class="tech-tag">Dart</span><span class="tech-tag">iOS</span><span class="tech-tag">Android</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🦋</div>
+        <h3>Flutter Development</h3>
+        <p>Pixel-perfect Flutter apps with smooth animations, custom widgets, and full Firebase or REST API integration.</p>
+        <div class="service-tech">
+          <span class="tech-tag">Flutter</span><span class="tech-tag">Firebase</span><span class="tech-tag">REST APIs</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Web Development</h3>
+        <p>Custom, high-performance websites and web apps tailored to your brand — responsive, fast, and SEO-ready.</p>
+        <div class="service-tech">
+          <span class="tech-tag">Next.js</span><span class="tech-tag">React</span><span class="tech-tag">Node.js</span><span class="tech-tag">Tailwind</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🤖</div>
+        <h3>AI Agents</h3>
+        <p>Intelligent autonomous agents that automate complex workflows, handle customer interactions, and make smart decisions.</p>
+        <div class="service-tech">
+          <span class="tech-tag">LangChain</span><span class="tech-tag">OpenAI</span><span class="tech-tag">Claude API</span><span class="tech-tag">RAG</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h3>AI Integrations</h3>
+        <p>Supercharge your existing products with AI — chatbots, recommendation engines, document analysis, and more.</p>
+        <div class="service-tech">
+          <span class="tech-tag">GPT-4</span><span class="tech-tag">Gemini</span><span class="tech-tag">Whisper</span><span class="tech-tag">Embeddings</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>UI/UX Design</h3>
+        <p>Intuitive, visually compelling interfaces crafted to delight users and convert visitors — wireframes to final handoff.</p>
+        <div class="service-tech">
+          <span class="tech-tag">Figma</span><span class="tech-tag">Prototyping</span><span class="tech-tag">Design Systems</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">✏️</div>
+        <h3>Graphic Designing</h3>
+        <p>Memorable brand visuals — logos, social media graphics, marketing materials, and complete brand identity kits.</p>
+        <div class="service-tech">
+          <span class="tech-tag">Adobe Suite</span><span class="tech-tag">Illustrator</span><span class="tech-tag">Brand Identity</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work-section" id="work">
+  <div class="container">
+    <div class="section-label">Our Work</div>
+    <h2 class="section-title">Projects That<br>Speak for Themselves</h2>
+    <p class="section-sub">Delivered with care, built to last — here's what we've shipped for real clients.</p>
+    <div class="work-grid">
+
+      <div class="work-card">
+        <div class="work-thumb">
+          <div class="work-thumb-pattern"></div>
+          <div class="work-thumb-inner">
+            <div class="work-thumb-logo">Jannat Group</div>
+            <div class="work-thumb-tag">Real Estate &amp; Tourism · Live</div>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="work-tags">
+            <span class="tag live">● Live</span>
+            <span class="tag">Real Estate</span>
+            <span class="tag">Tourism</span>
+            <span class="tag">Web Dev</span>
+          </div>
+          <h3>Jannat Group — Corporate Website</h3>
+          <p>A comprehensive digital presence for a leading real estate and tourism company. Property listings across Gulberg Greens, Bahria Town &amp; Rudn Enclave, curated tour packages, and WhatsApp-integrated lead generation.</p>
+          <a href="https://www.jannatgroup.pk" class="work-link" target="_blank">Visit jannatgroup.pk →</a>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-thumb" style="background: linear-gradient(135deg, #0A1628 0%, #0d3d33 55%, #0e9488 100%);">
+          <div class="work-thumb-pattern"></div>
+          <div class="work-thumb-inner">
+            <div class="work-thumb-logo">Gulberg Islamabad</div>
+            <div class="work-thumb-tag">Real Estate &amp; GIS · Live</div>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="work-tags">
+            <span class="tag live">● Live</span>
+            <span class="tag">Real Estate</span>
+            <span class="tag">GIS Mapping</span>
+            <span class="tag">Web Dev</span>
+          </div>
+          <h3>Gulberg Islamabad — Plot Intelligence Platform</h3>
+          <p>An interactive real estate platform with a live Leaflet.js plot map, georeferenced block boundaries surveyed in QGIS, and a Google Sheets-backed data layer for real-time plot information.</p>
+          <a href="https://www.gulbergislamabad.net" class="work-link" target="_blank">Visit gulbergislamabad.net →</a>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-thumb" style="background: linear-gradient(135deg, #170b2e 0%, #2d1b54 55%, #7c3aed 100%);">
+          <div class="work-thumb-pattern"></div>
+          <div class="work-thumb-inner">
+            <div class="work-thumb-logo" style="font-size:1.35rem;">AI Admission</div>
+            <div class="work-thumb-tag">EdTech &amp; AI · Live</div>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="work-tags">
+            <span class="tag live">● Live</span>
+            <span class="tag">AI</span>
+            <span class="tag">Education</span>
+            <span class="tag">Next.js</span>
+          </div>
+          <h3>AI Admission Assistant</h3>
+          <p>A conversational AI platform that helps students navigate university search, admissions requirements, and applications through a guided chat interface.</p>
+          <a href="https://ai-admission-eta.vercel.app/" class="work-link" target="_blank">Visit the platform →</a>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-thumb" style="background: linear-gradient(135deg, #08160f 0%, #0f3d28 55%, #22c55e 100%);">
+          <div class="work-thumb-pattern"></div>
+          <div class="work-thumb-inner">
+            <div class="work-thumb-logo" style="font-size:1.25rem;">WhatsApp Lead AI</div>
+            <div class="work-thumb-tag">Custom AI · In Production</div>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="work-tags">
+            <span class="tag live">● Active</span>
+            <span class="tag">AI Automation</span>
+            <span class="tag">WhatsApp</span>
+          </div>
+          <h3>WhatsApp Lead-Confirmation AI</h3>
+          <p>A custom AI system that reads incoming WhatsApp messages, filters out noise, and forwards only confirmed leads into the sales team's group — so no one has to scroll through every conversation.</p>
+          <a href="https://wa.me/923369582175?text=Hi%2C%20I%27d%20like%20to%20see%20a%20demo%20of%20the%20WhatsApp%20Lead%20AI" class="work-link" target="_blank">See a live demo →</a>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-thumb" style="background: linear-gradient(135deg, #200707 0%, #5c1a1a 55%, #dc2626 100%);">
+          <div class="work-thumb-pattern"></div>
+          <div class="work-thumb-inner">
+            <div class="work-thumb-logo" style="font-size:1.25rem;">Eco Shield Helmet</div>
+            <div class="work-thumb-tag">IoT &amp; Safety · R&amp;D</div>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="work-tags">
+            <span class="tag">IoT</span>
+            <span class="tag">Safety Tech</span>
+            <span class="tag">Hardware + AI</span>
+          </div>
+          <h3>Eco Shield Helmet — Smart Accident Response</h3>
+          <p>A sensor-equipped smart helmet that reads live impact and motion data to detect accidents in real time. On detection, it automatically places a call to emergency contacts and sends a message with the rider's live GPS location — no manual action needed.</p>
+          <a href="#contact" class="work-link">Inquire about this project →</a>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-thumb" style="background: linear-gradient(135deg, #141428 0%, #1a2040 55%, #0f2d5c 100%);">
+          <div class="work-thumb-pattern"></div>
+          <div class="work-thumb-inner">
+            <div class="work-thumb-logo" style="font-size:1.1rem;opacity:0.28;letter-spacing:0.05em;">YOUR PROJECT</div>
+            <div class="work-thumb-tag" style="opacity:0.5;">Slot Available</div>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="work-tags"><span class="tag">Available</span></div>
+          <h3>Your Business Could Be Next</h3>
+          <p>We're actively taking on new clients. Whether you need a Flutter app, an AI-powered platform, or a complete brand identity — Ariesian Tech delivers with speed and precision.</p>
+          <a href="#contact" class="work-link">Start a project →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="about">
+  <div class="container">
+    <div class="why-grid">
+      <div>
+        <div class="section-label">Why Ariesian Tech</div>
+        <h2 class="section-title">A Company You<br>Can Trust</h2>
+        <div class="why-list" style="margin-top:1.75rem;">
+          <div class="why-item">
+            <div class="why-num">01</div>
+            <div class="why-text">
+              <h4>Officially registered</h4>
+              <p>We're a legitimate, SECP-registered company — not a freelancer or informal setup. Your business is in professional hands.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">02</div>
+            <div class="why-text">
+              <h4>Full-stack &amp; AI-ready</h4>
+              <p>We don't just build websites — we build mobile apps, AI agents, and integrated digital ecosystems under one roof.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">03</div>
+            <div class="why-text">
+              <h4>Proven delivery</h4>
+              <p>Our work is live and verifiable. Visit jannatgroup.pk to see a real project we designed, built, and shipped.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">04</div>
+            <div class="why-text">
+              <h4>Client-first approach</h4>
+              <p>We build around your goals, timeline, and budget — with transparent communication and zero surprises.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-visual">
+        <div class="secp-badge">⭐ SECP Registered Company</div>
+        <h3>Ariesian Tech (Pvt.) Ltd.</h3>
+        <p>Incorporated under the Companies Act 2017, registered with the Securities &amp; Exchange Commission of Pakistan. We operate with full legal standing — giving clients confidence and accountability a formal entity can provide.</p>
+        <div class="reg-details">
+          <div class="reg-item">
+            <div class="rlabel">Registration</div>
+            <div class="rval">SECP Certified</div>
+          </div>
+          <div class="reg-item">
+            <div class="rlabel">Country</div>
+            <div class="rval">Pakistan 🇵🇰</div>
+          </div>
+          <div class="reg-item">
+            <div class="rlabel">Type</div>
+            <div class="rval">Private Limited</div>
+          </div>
+          <div class="reg-item">
+            <div class="rlabel">Sector</div>
+            <div class="rval">Technology</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="container">
+    <div class="section-label">How We Work</div>
+    <h2 class="section-title">Simple Process,<br>Outstanding Results</h2>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-circle">1</div>
+        <h4>Discovery</h4>
+        <p>We understand your goals, audience, and technical requirements.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-circle">2</div>
+        <h4>Design</h4>
+        <p>Wireframes and visual designs crafted for your brand.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-circle">3</div>
+        <h4>Development</h4>
+        <p>Clean, scalable code built with modern technologies.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-circle">4</div>
+        <h4>Launch</h4>
+        <p>Tested, optimized, and deployed with full handover and support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <h2>Ready to Build<br>Something Great?</h2>
+    <p>Let's talk about your project. We respond within 24 hours.</p>
+    <div class="contact-options">
+      <a href="mailto:ariesiantech.officiall@gmail.com" class="contact-chip">✉️ ariesiantech.officiall@gmail.com</a>
+      <a href="https://wa.me/923369582175" target="_blank" rel="noopener" class="contact-chip">💬 WhatsApp Us</a>
+      <a href="https://linkedin.com/company/ariesian-tech" target="_blank" rel="noopener" class="contact-chip">🔗 LinkedIn</a>
+      <a href="https://www.facebook.com/profile.php?id=61590933632884" target="_blank" rel="noopener" class="contact-chip">📘 Facebook</a>
+      <a href="https://www.instagram.com/Ariesian_Tech" target="_blank" rel="noopener" class="contact-chip">📷 Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Ariesian<span>Tech</span></span>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="https://wa.me/923369582175" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://linkedin.com/company/ariesian-tech" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.facebook.com/profile.php?id=61590933632884" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.instagram.com/Ariesian_Tech" target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <div class="footer-text">© 2025 Ariesian Tech (Pvt.) Ltd. · Pakistan</div>
+</footer>
+
+</body>
+</html>
